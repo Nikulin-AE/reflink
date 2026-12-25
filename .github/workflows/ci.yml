@@ -5,9 +5,38 @@ on:
   pull_request:
 
 jobs:
-  test:
+  format:
     runs-on: ubuntu-latest
-    services:
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+      - &setup-uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.15"
+      - &install
+        run: make install
+      - run: make fmt_check
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *setup-uv
+      - *install
+      - run: make lint
+
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *setup-uv
+      - *install
+      - run: make test-unit
+
+  integration:
+    runs-on: ubuntu-latest
+    services: &db-services
       postgres:
         image: postgres:19
         env:
@@ -30,7 +59,7 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
-    env:
+    env: &django-env
       DJANGO_SECRET_KEY: ci-secret
       DJANGO_DEBUG: "true"
       POSTGRES_DB: reflink
@@ -41,14 +70,19 @@ jobs:
       REDIS_URL: redis://127.0.0.1:6379/0
       CELERY_BROKER_URL: redis://127.0.0.1:6379/1
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v6
-        with:
-          python-version: "3.15"
-      - run: make install
-      - run: make fmt_check
-      - run: make lint
-      - run: make test-unit
+      - *checkout
+      - *setup-uv
+      - *install
       - run: make migrate
       - run: make test-integration
+
+  e2e:
+    runs-on: ubuntu-latest
+    services: *db-services
+    env: *django-env
+    steps:
+      - *checkout
+      - *setup-uv
+      - *install
+      - run: make migrate
       - run: make test-e2e
