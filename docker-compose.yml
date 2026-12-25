@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:19
+    environment:
+      POSTGRES_DB: reflink
+      POSTGRES_USER: reflink
+      POSTGRES_PASSWORD: reflink
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reflink -d reflink"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  object-storage:
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: reflink
+      MINIO_ROOT_PASSWORD: reflinksecret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - object_storage_data:/data
+
+volumes:
+  postgres_data:
+  object_storage_data:

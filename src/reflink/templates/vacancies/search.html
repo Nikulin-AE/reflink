@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск вакансий — reflink{% endblock %}
+
+{% block content %}
+<section class="search">
+    <h1>Поиск вакансий</h1>
+    <form class="search-form" method="get" action="{% url 'search' %}">
+        <label>
+            Компания
+            <input type="search" name="company" value="{{ query.company }}">
+        </label>
+        <label>
+            Название
+            <input type="search" name="title" value="{{ query.title }}">
+        </label>
+        <fieldset>
+            <legend>Тип карточки</legend>
+            <label>
+                <input type="radio" name="card_type" value="all" {% if query.card_type == "all" %}checked{% endif %}>
+                Все
+            </label>
+            <label>
+                <input type="radio" name="card_type" value="aggregated" {% if query.card_type == "aggregated" %}checked{% endif %}>
+                Агрегация
+            </label>
+            <label>
+                <input type="radio" name="card_type" value="employee" {% if query.card_type == "employee" %}checked{% endif %}>
+                Сотрудник
+            </label>
+        </fieldset>
+        <button type="submit">Найти</button>
+    </form>
+    <p class="sort-note">Сначала новые</p>
+    {% if cards %}
+        <ul class="card-list">
+            {% for card in cards %}
+                <li>
+                    <span class="card-type">{{ card.card_type }}</span>
+                    <strong>{{ card.title }}</strong>
+                    <span>{{ card.company }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty">Вакансий пока нет</p>
+    {% endif %}
+</section>
+{% endblock %}

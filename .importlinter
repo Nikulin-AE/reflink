@@ -1,0 +1,71 @@
+[importlinter]
+root_packages =
+    reflink
+include_external_packages = True
+
+[importlinter:contract:framework-free-core]
+name = Domain and service layer stay framework-free
+type = forbidden
+source_modules =
+    reflink.shared
+    reflink.service_layer
+    reflink.accounts.domain
+    reflink.accounts.service_layer
+    reflink.accounts.views
+    reflink.referrers.domain
+    reflink.referrers.service_layer
+    reflink.referrers.views
+    reflink.vacancies.domain
+    reflink.vacancies.service_layer
+    reflink.vacancies.views
+    reflink.applications.domain
+    reflink.applications.service_layer
+    reflink.applications.views
+forbidden_modules =
+    django
+    celery
+    redis
+    authlib
+    boto3
+    botocore
+    psycopg
+
+[importlinter:contract:accounts-isolation]
+name = Accounts does not import other contexts' adapters
+type = forbidden
+source_modules =
+    reflink.accounts
+forbidden_modules =
+    reflink.referrers.adapters
+    reflink.vacancies.adapters
+    reflink.applications.adapters
+
+[importlinter:contract:referrers-isolation]
+name = Referrers does not import other contexts' adapters
+type = forbidden
+source_modules =
+    reflink.referrers
+forbidden_modules =
+    reflink.accounts.adapters
+    reflink.vacancies.adapters
+    reflink.applications.adapters
+
+[importlinter:contract:vacancies-isolation]
+name = Vacancies does not import other contexts' adapters
+type = forbidden
+source_modules =
+    reflink.vacancies
+forbidden_modules =
+    reflink.accounts.adapters
+    reflink.referrers.adapters
+    reflink.applications.adapters
+
+[importlinter:contract:applications-isolation]
+name = Applications does not import other contexts' adapters
+type = forbidden
+source_modules =
+    reflink.applications
+forbidden_modules =
+    reflink.accounts.adapters
+    reflink.referrers.adapters
+    reflink.vacancies.adapters

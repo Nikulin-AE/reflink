@@ -79,5 +79,5 @@ Google OAuth through Authlib. OTP email is the only outbound mail, sent by a Cel
 
 ## Out of this contour
 
-Django scaffold, Compose files, and CI land in the next step, against this document.
 Production host and SMTP stay open.
+

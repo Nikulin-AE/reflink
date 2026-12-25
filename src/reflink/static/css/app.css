@@ -1,0 +1,88 @@
+:root {
+    color-scheme: light;
+    --bg: #f6f4ef;
+    --ink: #1c1a16;
+    --muted: #5d584e;
+    --line: #d8d2c6;
+    --accent: #1f4d3a;
+    --card: #fffdf8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+.site-header,
+.site-main {
+    width: min(720px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.site-header {
+    padding: 24px 0 8px;
+}
+
+.brand {
+    color: var(--accent);
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.site-main {
+    padding: 16px 0 48px;
+}
+
+.search-form {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.search-form label,
+.search-form legend {
+    display: grid;
+    gap: 6px;
+}
+
+.search-form input[type="search"] {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    font: inherit;
+}
+
+.search-form fieldset {
+    border: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.search-form button {
+    justify-self: start;
+    padding: 8px 16px;
+    border: 0;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sort-note,
+.empty {
+    color: var(--muted);
+}
+
+.card-list {
+    padding: 0;
+    list-style: none;
+}
