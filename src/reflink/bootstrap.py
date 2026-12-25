@@ -15,16 +15,10 @@ from reflink.accounts.service_layer.verify_login_code import VerifyLoginCode
 from reflink.accounts.views import AccountQueries
 from reflink.adapters.unit_of_work import DjangoUnitOfWork
 from reflink.service_layer.unit_of_work import AbstractUnitOfWork
-from reflink.vacancies.adapters.queries import DjangoVacancyQueries
-from reflink.vacancies.views import VacancyQueries
 
 
 def unit_of_work() -> AbstractUnitOfWork:
     return DjangoUnitOfWork()
-
-
-def vacancy_queries() -> VacancyQueries:
-    return DjangoVacancyQueries()
 
 
 def account_queries() -> AccountQueries:

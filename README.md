@@ -22,6 +22,7 @@ Compose собирает приложение и поднимает Django на 
 `make run` поднимает тот же стек на переднем плане и показывает логи. Остановить стек: `make down`.
 
 Поиск открывается на [http://127.0.0.1:8001/](http://127.0.0.1:8001/).
+Демо-вакансии для выдачи: `docker compose exec web python manage.py seed_vacancies`.
 Вход: [http://127.0.0.1:8001/login/](http://127.0.0.1:8001/login/).
 Код из письма в режиме разработки печатается в лог контейнера `web`.
 Для Google OAuth задайте `GOOGLE_CLIENT_ID` и `GOOGLE_CLIENT_SECRET`, redirect URI: `http://127.0.0.1:8001/login/google/callback/`.

@@ -1,49 +1,147 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Поиск вакансий — reflink{% endblock %}
 
+{% block extra_head %}
+<script src="{% static 'js/search.js' %}" defer></script>
+{% endblock %}
+
 {% block content %}
-<section class="search">
-    <h1>Поиск вакансий</h1>
-    <form class="search-form" method="get" action="{% url 'search' %}">
-        <label>
-            Компания
-            <input type="search" name="company" value="{{ query.company }}">
-        </label>
-        <label>
-            Название
-            <input type="search" name="title" value="{{ query.title }}">
-        </label>
-        <fieldset>
-            <legend>Тип карточки</legend>
+<section class="search-layout">
+    <aside class="filters">
+        <form class="search-form" method="get" action="{% url 'search' %}" id="search-form">
             <label>
-                <input type="radio" name="card_type" value="all" {% if query.card_type == "all" %}checked{% endif %}>
-                Все
+                Компания
+                <input type="search" name="company" value="{{ query.company }}">
             </label>
-            <label>
-                <input type="radio" name="card_type" value="aggregated" {% if query.card_type == "aggregated" %}checked{% endif %}>
-                Агрегация
-            </label>
-            <label>
-                <input type="radio" name="card_type" value="employee" {% if query.card_type == "employee" %}checked{% endif %}>
-                Сотрудник
-            </label>
-        </fieldset>
-        <button type="submit">Найти</button>
-    </form>
-    <p class="sort-note">Сначала новые</p>
-    {% if cards %}
-        <ul class="card-list">
-            {% for card in cards %}
-                <li>
-                    <span class="card-type">{{ card.card_type }}</span>
-                    <strong>{{ card.title }}</strong>
-                    <span>{{ card.company }}</span>
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p class="empty">Вакансий пока нет</p>
-    {% endif %}
+
+            <div class="filter-block">
+                <p class="filter-title">Специализации</p>
+                <details class="picker" {% if query.specializations %}open{% endif %}>
+                    <summary>
+                        {% if query.specializations %}
+                            Выбрано: {{ query.specializations|length }}
+                        {% else %}
+                            Выбрать специализации
+                        {% endif %}
+                    </summary>
+                    <div class="picker-panel">
+                        <input type="search" class="picker-search" data-filter-list="specialization-list" placeholder="Поиск специализаций">
+                        <div id="specialization-list" class="picker-list">
+                            {% for group in filters.specialization_groups %}
+                                <div class="picker-group" data-filter-group>
+                                    <p class="picker-group-title">{{ group.label }}</p>
+                                    {% for item in group.items %}
+                                        <label class="picker-option" data-filter-text="{{ item.label }} {{ group.label }}">
+                                            <input
+                                                type="checkbox"
+                                                name="specialization"
+                                                value="{{ item.slug }}"
+                                                {% if item.slug in query.specializations %}checked{% endif %}
+                                            >
+                                            {{ item.label }}
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <div class="filter-block">
+                <div class="filter-title-row">
+                    <p class="filter-title">Навыки</p>
+                    <div class="skill-modes">
+                        <label class="mode-toggle">
+                            <input type="radio" name="skill_match" value="or" {% if query.skill_match == "or" %}checked{% endif %}>
+                            или
+                        </label>
+                        <label class="mode-toggle">
+                            <input type="radio" name="skill_match" value="and" {% if query.skill_match == "and" %}checked{% endif %}>
+                            и
+                        </label>
+                    </div>
+                </div>
+                <details class="picker" {% if query.skills %}open{% endif %}>
+                    <summary>
+                        {% if query.skills %}
+                            Выбрано: {{ query.skills|length }}
+                        {% else %}
+                            Искать навыки
+                        {% endif %}
+                    </summary>
+                    <div class="picker-panel">
+                        <input type="search" class="picker-search" data-filter-list="skill-list" placeholder="Искать навыки">
+                        <div id="skill-list" class="picker-list">
+                            {% for item in filters.skills %}
+                                <label class="picker-option" data-filter-text="{{ item.label }} {{ item.slug }}">
+                                    <input
+                                        type="checkbox"
+                                        name="skill"
+                                        value="{{ item.slug }}"
+                                        {% if item.slug in query.skills %}checked{% endif %}
+                                    >
+                                    {{ item.label }}
+                                </label>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <button type="submit">Найти</button>
+        </form>
+    </aside>
+
+    <div class="results">
+        <h1>Поиск вакансий</h1>
+        <p class="sort-note">Сначала новые</p>
+        {% if cards %}
+            <ul class="card-list">
+                {% for card in cards %}
+                    <li class="vacancy-card">
+                        <div class="vacancy-meta">
+                            <span class="card-type">
+                                {% if card.card_type == "aggregated" %}Агрегация{% else %}Сотрудник{% endif %}
+                            </span>
+                            {% if card.specialization_label %}
+                                <span class="card-specialization">{{ card.specialization_label }}</span>
+                            {% endif %}
+                            {% for label in card.work_format_labels %}
+                                <span class="card-format">{{ label }}</span>
+                            {% endfor %}
+                        </div>
+                        <strong class="vacancy-title">{{ card.title }}</strong>
+                        <span class="vacancy-company">{{ card.company }}</span>
+                        {% if card.usernames %}
+                            <p class="vacancy-usernames">{{ card.usernames|join:", " }}</p>
+                        {% endif %}
+                        {% if card.description %}
+                            <p class="vacancy-description">{{ card.description }}</p>
+                        {% endif %}
+                        {% if card.card_type == "aggregated" %}
+                            {% if card.source_reward %}
+                                <p class="source-reward">Условие источника: {{ card.source_reward }}</p>
+                            {% endif %}
+                            {% if card.program_requirements %}
+                                <p class="program-requirements">{{ card.program_requirements }}</p>
+                            {% endif %}
+                        {% endif %}
+                        {% if card.skill_labels %}
+                            <ul class="skill-chips">
+                                {% for label in card.skill_labels %}
+                                    <li>{{ label }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">Вакансий пока нет</p>
+        {% endif %}
+    </div>
 </section>
 {% endblock %}

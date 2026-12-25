@@ -21,7 +21,7 @@ body {
 
 .site-header,
 .site-main {
-    width: min(720px, calc(100% - 32px));
+    width: min(1120px, calc(100% - 32px));
     margin: 0 auto;
 }
 
@@ -113,6 +113,161 @@ body {
 .card-list {
     padding: 0;
     list-style: none;
+}
+
+.search-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.filters .search-form {
+    position: sticky;
+    top: 16px;
+}
+
+.filter-block {
+    display: grid;
+    gap: 8px;
+}
+
+.filter-title,
+.filter-title-row .filter-title {
+    margin: 0;
+    font-weight: 700;
+}
+
+.filter-title-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.skill-modes {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.search-form .mode-toggle,
+.search-form .picker-option {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.picker summary {
+    cursor: pointer;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    background: white;
+}
+
+.picker-panel {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.picker-search {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    font: inherit;
+}
+
+.picker-list {
+    max-height: 240px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    background: white;
+    padding: 8px;
+}
+
+.picker-group-title {
+    margin: 8px 0 4px;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.picker-option {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 0;
+}
+
+.vacancy-card {
+    display: grid;
+    gap: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.vacancy-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card-type,
+.card-specialization,
+.card-format {
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    background: white;
+}
+
+.vacancy-title {
+    font-size: 1.15rem;
+}
+
+.vacancy-company,
+.vacancy-usernames,
+.vacancy-description,
+.source-reward,
+.program-requirements {
+    margin: 0;
+    color: var(--muted);
+}
+
+.source-reward {
+    color: var(--ink);
+}
+
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    margin: 4px 0 0;
+    list-style: none;
+}
+
+.skill-chips li {
+    padding: 2px 8px;
+    background: #efeae0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+    .search-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters .search-form {
+        position: static;
+    }
 }
 
 .auth {
