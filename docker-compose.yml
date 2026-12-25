@@ -2,15 +2,15 @@ services:
   postgres:
     image: postgres:19
     environment:
-      POSTGRES_DB: reflink
-      POSTGRES_USER: reflink
-      POSTGRES_PASSWORD: reflink
+      POSTGRES_DB: ${POSTGRES_DB:-reflink}
+      POSTGRES_USER: ${POSTGRES_USER:-reflink}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reflink}
     ports:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U reflink -d reflink"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-reflink} -d ${POSTGRES_DB:-reflink}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -36,6 +36,61 @@ services:
       - "9001:9001"
     volumes:
       - object_storage_data:/data
+
+  web:
+    build: .
+    environment: &app-env
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-only-change-me}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,web}
+      POSTGRES_DB: ${POSTGRES_DB:-reflink}
+      POSTGRES_USER: ${POSTGRES_USER:-reflink}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reflink}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./manage.py:/app/manage.py
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      object-storage:
+        condition: service_started
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/')",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  worker:
+    build: .
+    command: ["celery", "-A", "config.celery", "worker", "-l", "info"]
+    environment: *app-env
+    volumes:
+      - ./src:/app/src
+      - ./config:/app/config
+      - ./manage.py:/app/manage.py
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      web:
+        condition: service_healthy
 
 volumes:
   postgres_data:

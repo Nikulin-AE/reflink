@@ -10,21 +10,22 @@
 
 ## Локальный запуск
 
-Нужны Python 3.15, [uv](https://docs.astral.sh/uv/) и Docker.
+Нужны Docker и, для проверок на хосте, Python 3.15 с [uv](https://docs.astral.sh/uv/).
 
 ```bash
 cp .env.example .env
-make install
 make up
-make migrate
-make run
 ```
 
-Compose поднимает PostgreSQL на порту `5433`, Redis на `6380` и локальное S3-совместимое хранилище на `9000`.
+Compose собирает приложение и поднимает Django на порту `8001`, Celery worker, PostgreSQL на `5433`, Redis на `6380` и локальное S3-совместимое хранилище на `9000`. Миграции применяются при старте контейнера `web`.
+
+`make run` поднимает тот же стек на переднем плане и показывает логи. Остановить стек: `make down`.
 
 Поиск открывается на [http://127.0.0.1:8001/](http://127.0.0.1:8001/).
 
 Проверка живости: [http://127.0.0.1:8001/health/](http://127.0.0.1:8001/health/).
+
+Для lint и тестов на хосте по-прежнему нужен `make install`.
 
 ## Проверки
 

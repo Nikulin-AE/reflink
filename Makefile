@@ -2,10 +2,8 @@ COMPOSE := docker compose
 ifeq ($(OS),Windows_NT)
 # cmd.exe не понимает префикс VAR=value. GNU make кладёт PYTHONPATH в окружение рецепта.
 PYTEST := uv run pytest
-DJANGO := uv run python manage.py
 else
 PYTEST := PYTHONPATH=src:. uv run pytest
-DJANGO := PYTHONPATH=src:. uv run python manage.py
 endif
 
 .PHONY: help check-uv install relock up down build migrate run \
@@ -47,22 +45,22 @@ relock: ## Обновить lock-файл
 
 ##@ Docker
 
-up: ## Поднять PostgreSQL, Redis и object storage
-	$(COMPOSE) up -d
+up: ## Поднять весь стек в Docker Compose
+	$(COMPOSE) up -d --build
 
 down: ## Остановить и удалить контейнеры
 	$(COMPOSE) down
 
-build: ## Собрать образ приложения
-	docker build -t reflink .
+build: ## Собрать образы Compose
+	$(COMPOSE) build
 
 ##@ Приложение
 
-migrate: ## Применить миграции Django
-	$(DJANGO) migrate
+migrate: ## Применить миграции Django в контейнере web
+	$(COMPOSE) run --rm --entrypoint python web manage.py migrate
 
-run: ## Запустить Django на порту 8001
-	$(DJANGO) runserver 8001
+run: ## Запустить проект в Docker Compose на порту 8001
+	$(COMPOSE) up --build
 
 ##@ Форматирование и линтер
 

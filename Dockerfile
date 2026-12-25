@@ -33,9 +33,13 @@ RUN uv sync --frozen --no-install-project --no-dev \
 COPY --chown=10001:10001 src ./src
 COPY --chown=10001:10001 config ./config
 COPY --chown=10001:10001 manage.py ./manage.py
+COPY --chown=10001:10001 docker/entrypoint.sh /entrypoint.sh
+
+RUN chmod 755 /entrypoint.sh
 
 USER 10001:10001
 
 EXPOSE 8000
 
+ENTRYPOINT ["/entrypoint.sh"]
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
