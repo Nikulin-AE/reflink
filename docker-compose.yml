@@ -50,6 +50,9 @@ services:
       POSTGRES_PORT: "5432"
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/1
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-reflink@localhost}
     ports:
       - "8001:8000"
     volumes:

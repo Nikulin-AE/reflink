@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Код входа — reflink{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <h1>Код из письма</h1>
+    <p>Мы отправили 6 цифр на {{ email }}. Код действует 10 минут.</p>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form class="auth-form" method="post" action="{% url 'login_code' %}">
+        {% csrf_token %}
+        <label>
+            {{ form.code.label }}
+            {{ form.code }}
+        </label>
+        {{ form.code.errors }}
+        <button type="submit">Войти</button>
+    </form>
+    <p class="auth-alt"><a href="{% url 'login' %}">Запросить код ещё раз</a></p>
+</section>
+{% endblock %}

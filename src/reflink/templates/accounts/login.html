@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — reflink{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <h1>Вход</h1>
+    <p>Войдите по коду на email или через Google. Пароль не нужен.</p>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+    <form class="auth-form" method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.next }}
+        <label>
+            {{ form.email.label }}
+            {{ form.email }}
+        </label>
+        {{ form.email.errors }}
+        <button type="submit">Получить код</button>
+    </form>
+    <p class="auth-alt">
+        <a href="{% url 'google_login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Войти через Google</a>
+    </p>
+</section>
+{% endblock %}

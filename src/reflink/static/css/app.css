@@ -26,6 +26,10 @@ body {
 }
 
 .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
     padding: 24px 0 8px;
 }
 
@@ -33,6 +37,30 @@ body {
     color: var(--accent);
     font-size: 1.4rem;
     text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.site-nav a {
+    color: var(--accent);
+}
+
+.site-nav form {
+    margin: 0;
+}
+
+.site-nav button,
+.auth-form button {
+    padding: 8px 16px;
+    border: 0;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    cursor: pointer;
 }
 
 .site-main {
@@ -85,4 +113,40 @@ body {
 .card-list {
     padding: 0;
     list-style: none;
+}
+
+.auth {
+    width: min(720px, 100%);
+}
+
+.auth-form {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.auth-form label {
+    display: grid;
+    gap: 6px;
+}
+
+.auth-form input {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    font: inherit;
+}
+
+.auth-form button {
+    justify-self: start;
+}
+
+.auth-alt,
+.error {
+    margin-top: 16px;
+}
+
+.error {
+    color: #8a1f1f;
 }
