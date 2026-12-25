@@ -8,6 +8,7 @@ dependencies = [
     "authlib>=1.6,<2",
     "celery[redis]>=5.7.0,<5.8",
     "django>=6.1.4,<6.2",
+    "django-debug-toolbar>=9.0.0,<10",
     "psycopg[binary]>=3.2,<4",
     "redis>=8.0,<9",
     "requests>=2.32,<3",
@@ -87,5 +88,5 @@ warn_unused_configs = true
 django_settings_module = "config.settings"
 
 [[tool.mypy.overrides]]
-module = ["celery.*", "authlib.*"]
+module = ["celery.*", "authlib.*", "debug_toolbar.*"]
 ignore_missing_imports = true

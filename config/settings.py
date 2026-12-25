@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -8,6 +9,8 @@ SRC_DIR = BASE_DIR / "src"
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-change-me")
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() in {"1", "true", "yes"}
+TESTING = "test" in sys.argv or "PYTEST_VERSION" in os.environ
+DEBUG_TOOLBAR_ENABLED = DEBUG and not TESTING
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
@@ -109,3 +112,17 @@ CELERY_TASK_ALWAYS_EAGER = os.environ.get("CELERY_TASK_ALWAYS_EAGER", "").lower(
     "yes",
 }
 CELERY_TIMEZONE = "UTC"
+
+if DEBUG_TOOLBAR_ENABLED:
+    INSTALLED_APPS = [*INSTALLED_APPS, "debug_toolbar"]
+    MIDDLEWARE = [
+        "debug_toolbar.middleware.DebugToolbarMiddleware",
+        *MIDDLEWARE,
+    ]
+    INTERNAL_IPS = ["127.0.0.1"]
+    if Path("/.dockerenv").exists():
+        DEBUG_TOOLBAR_CONFIG = {
+            "SHOW_TOOLBAR_CALLBACK": (
+                "debug_toolbar.middleware.show_toolbar_with_docker"
+            ),
+        }
