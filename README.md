@@ -14,10 +14,10 @@
 
 ```bash
 cp .env.example .env
-docker compose up -d
-uv sync
-uv run python manage.py migrate
-uv run python manage.py runserver 8001
+make install
+make up
+make migrate
+make run
 ```
 
 Compose поднимает PostgreSQL на порту `5433`, Redis на `6380` и локальное S3-совместимое хранилище на `9000`.
@@ -29,12 +29,12 @@ Compose поднимает PostgreSQL на порту `5433`, Redis на `6380` 
 ## Проверки
 
 ```bash
-uv run ruff check .
-uv run ruff format --check .
-uv run pyright
-uv run lint-imports
-uv run pytest tests/unit
-uv run pytest tests/integration tests/e2e --ds=config.settings
+make lint               # ruff, mypy, pyright и import-linter
+make fmt_check          # проверка форматирования
+make test-unit          # unit-тесты, без Django и базы
+make test-integration   # integration-тесты на PostgreSQL
+make test-e2e           # e2e-сценарии через Django client
+make test               # все тесты
 ```
 
 Unit-тесты не поднимают Django. Integration и e2e идут в PostgreSQL.

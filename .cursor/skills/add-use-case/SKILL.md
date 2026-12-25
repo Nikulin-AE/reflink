@@ -17,8 +17,8 @@ description: Adds a reflink use case across domain, service_layer, adapters, ent
    Done when success and the main domain error both fail first, then pass.
 5. Ask infra-writer path: adapter, mapper, entrypoint, bootstrap.
    Done when the write path is reachable from a view or Celery task.
-6. Run layer review.
-   Done when domain and service layer stay framework-free.
+6. Run `make lint` and `make test-unit`.
+   Done when lint passes and unit tests cover success and the main domain error.
 
 ## Unit test sketch
 

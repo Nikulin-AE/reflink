@@ -52,6 +52,18 @@ Entrypoint calls context `views.py`.
 - Integration: repositories, UoW, views on PostgreSQL.
 - E2E: pilot scenarios through Django client.
 
+## Checks
+
+Use Makefile targets. Do not call `uv run` for lint or tests.
+
+- Install: `make install`
+- Format: `make fmt` / `make fmt_check`
+- Lint: `make lint`
+- Unit: `make test-unit`
+- Integration: `make test-integration`
+- E2E: `make test-e2e`
+- All tests: `make test`
+
 ## Skills
 
 - New scenario: `.cursor/skills/add-use-case/SKILL.md`

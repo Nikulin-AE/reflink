@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 
@@ -8,10 +10,7 @@ ALLOWED_CARD_TYPES = {"all", "aggregated", "employee"}
 
 
 def _query_value(request: HttpRequest, key: str, default: str = "") -> str:
-    value = request.GET.get(key, default)
-    if isinstance(value, str):
-        return value.strip()
-    return default
+    return request.GET.get(key, default).strip()
 
 
 def search(request: HttpRequest) -> HttpResponse:

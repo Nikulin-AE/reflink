@@ -35,3 +35,10 @@ Cover invariants: duplicate apply, reject closes download, referrer sees only ow
 ## E2E
 
 `tests/e2e` walks pilot readiness from `docs/BUSINESS.md` section 19 through Django client.
+
+## Commands
+
+- Unit: `make test-unit`
+- Integration: `make test-integration`
+- E2E: `make test-e2e`
+- All: `make test`

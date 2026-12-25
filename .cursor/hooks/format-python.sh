@@ -12,10 +12,10 @@ if [[ ! -f "$file_path" ]]; then
   exit 0
 fi
 
-if command -v ruff >/dev/null 2>&1; then
-  ruff format "$file_path" >/dev/null
-elif command -v uvx >/dev/null 2>&1; then
-  uvx ruff format "$file_path" >/dev/null || true
+if command -v uv >/dev/null 2>&1; then
+  uv run ruff format "$file_path" >/dev/null || true
+elif command -v ruff >/dev/null 2>&1; then
+  ruff format "$file_path" >/dev/null || true
 fi
 
 exit 0

@@ -18,6 +18,6 @@ fi
 
 cat <<'EOF'
 {
-  "followup_message": "Python changed. Run layer and test checks: uv run lint-imports; uv run pytest tests/unit tests/integration. If a user flow changed, also run the run-pilot-checks skill."
+  "followup_message": "Python changed. Run layer and test checks: make lint; make test-unit; make test-integration. If a user flow changed, also run the run-pilot-checks skill."
 }
 EOF
