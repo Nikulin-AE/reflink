@@ -1,0 +1,39 @@
+---
+description: Domain and use-case rules for reflink
+globs: src/reflink/**/domain/**/*.py,src/reflink/**/service_layer/**/*.py,src/reflink/**/views.py
+alwaysApply: false
+---
+
+# Domain and service layer
+
+Keep this code framework-free.
+
+## Domain
+
+- Entities and value objects are dataclasses or plain classes.
+- Invariants live on the aggregate.
+- Repository ports are `abc.ABC` or `Protocol`.
+- Raise domain errors such as `ApplicationAlreadyExists`.
+
+## Use cases
+
+One class per brief scenario.
+
+```python
+class SubmitApplication:
+    def __init__(self, uow: AbstractUnitOfWork) -> None:
+        self.uow = uow
+
+    def __call__(self, cmd: SubmitApplicationCommand) -> UUID:
+        with self.uow:
+            ...
+            self.uow.commit()
+```
+
+## Reads
+
+`views.py` returns DTOs for templates. It loads data through query repositories.
+
+## Ports
+
+Side effects go through ports: `EmailSender`, `TaskQueue`, `ResumeStorage`, `OtpStore`.

@@ -1,0 +1,16 @@
+---
+description: Python tooling and language conventions for reflink
+globs: **/*.py,pyproject.toml
+alwaysApply: false
+---
+
+# Python style
+
+- Python 3.15, typed public functions.
+- Format and lint with Ruff.
+- Type-check with Pyright.
+- Layer imports with import-linter.
+- Dependencies via uv.
+- Identifiers in English.
+- UUID primary keys.
+- UTC in storage.

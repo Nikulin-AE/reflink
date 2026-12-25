@@ -1,0 +1,41 @@
+---
+description: reflink modular monolith layers, contexts, and write/read paths
+alwaysApply: true
+---
+
+# Architecture
+
+Follow `docs/ARCHITECTURE.md` and `AGENTS.md`.
+
+## Contexts
+
+`accounts`, `referrers`, `vacancies`, `applications`.
+
+Each context owns:
+
+- `domain/`
+- `service_layer/` use cases
+- `adapters/`
+- `entrypoints/`
+- `views.py` for reads
+
+## Write
+
+Entrypoint -> use case -> `with uow:` -> aggregate repository -> `uow.commit()`.
+
+## Read
+
+Entrypoint -> context `views.py` -> query repository in `adapters`.
+
+## Boundaries
+
+- Domain and service layer: stdlib only.
+- ORM, SQL, Celery, Authlib, S3: `adapters` or `entrypoints`.
+- Cross-context writes: port to the other context's use case.
+- Cross-context reads: query repository joins.
+- Bootstrap lives in `src/reflink/bootstrap.py`.
+
+## Naming
+
+Use case classes: `SubmitApplication`, `ApproveReferrer`.
+Aggregates: `Account`, `ReferrerApplication`, `Referrer`, `EmployeeVacancy`, `AggregatedVacancy`, `Application`.

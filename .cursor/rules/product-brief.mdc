@@ -1,0 +1,31 @@
+---
+description: Keep reflink behavior aligned with docs/BUSINESS.md
+alwaysApply: true
+---
+
+# Product brief
+
+`docs/BUSINESS.md` is the product source of truth.
+
+## Pilot scope
+
+Build only section 12. Leave section 13 out: payments, status emails, parser, bank links, employer cabinet, hire status.
+
+## Roles
+
+- Guest searches.
+- Candidate applies after OTP or Google login.
+- Approved referrer publishes and reviews own applications.
+- Operator approves referrers, edits aggregated cards, reviews aggregated applications.
+- Employer is not a user.
+
+## Must keep
+
+- One apply per account per company + title.
+- Employee apply chooses one referrer username.
+- Aggregated apply goes to `reflink`.
+- Statuses live in cabinets only.
+- Resume access follows role and status.
+- Operator cabinet uses the same use cases as the product UI.
+
+When a change affects user-visible behavior, run the `check-brief` skill.

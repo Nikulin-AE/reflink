@@ -1,0 +1,41 @@
+---
+description: Django ORM, mappers, repositories, Celery, and storage adapters
+globs: src/reflink/**/adapters/**/*.py,src/reflink/**/entrypoints/**/*.py,config/**/*.py
+alwaysApply: false
+---
+
+# Adapters and entrypoints
+
+Django starts here.
+
+## ORM
+
+- Django models live in `adapters`.
+- Mapper converts model <-> aggregate.
+- Write repository returns aggregates and tracks loaded ones if needed.
+- Query repository returns read DTOs.
+- Translate `IntegrityError` into domain errors.
+
+## UoW
+
+`DjangoUnitOfWork` opens a transaction in `_commit()` / rollback.
+Repositories hang off the UoW: `uow.applications`, `uow.vacancies`.
+
+## Entrypoints
+
+Views and Celery tasks:
+
+1. authenticate and authorize
+2. validate form or payload
+3. call use case or `views.py`
+4. map domain errors to Russian UI messages
+
+## Celery
+
+Task body is thin: load ids, call use case or adapter.
+Use case schedules work through `TaskQueue` and `transaction.on_commit`.
+
+## Files
+
+`ResumeStorage` stores PDF, DOC, DOCX up to 10 MB.
+Download views check role and status before streaming the file.

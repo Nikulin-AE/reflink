@@ -1,0 +1,17 @@
+---
+description: Server-rendered Django UI conventions for the reflink pilot
+globs: src/reflink/**/entrypoints/**,**/templates/**,**/static/**
+alwaysApply: false
+---
+
+# UI
+
+- Django templates and forms.
+- HTMX only for list and status updates.
+- Custom CSS, no SPA.
+- Russian copy for labels, consents, and errors.
+- Search works logged out.
+- Apply, cabinets, and referrer application require login.
+- Hide the bank-links block until URLs exist.
+- Show source reward as the source condition, never as a reflink payout.
+- Operator personal name stays off vacancy cards.
