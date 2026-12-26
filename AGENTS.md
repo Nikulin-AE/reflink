@@ -24,6 +24,7 @@ src/reflink/
     entrypoints/       # views, forms, urls, celery tasks
     views.py           # reads
 config/                # settings, urls, celery, wsgi
+infra/                 # Dockerfile, Compose, entrypoint, env
 tests/unit|integration|e2e
 ```
 

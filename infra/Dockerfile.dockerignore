@@ -10,4 +10,5 @@ __pycache__
 .mypy_cache
 htmlcov
 .env
+infra/.env
 staticfiles

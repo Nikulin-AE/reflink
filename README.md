@@ -13,16 +13,16 @@
 Нужны Docker и, для проверок на хосте, Python 3.15 с [uv](https://docs.astral.sh/uv/).
 
 ```bash
-cp .env.example .env
+cp infra/.env.example infra/.env
 make up
 ```
 
-Compose собирает приложение и поднимает Django на порту `8001`, Celery worker, PostgreSQL на `5433`, Redis на `6380` и локальное S3-совместимое хранилище на `9000`. Миграции применяются при старте контейнера `web`.
+Файлы Docker лежат в `infra/`. Compose собирает приложение и поднимает Django на порту `8001`, Celery worker, PostgreSQL на `5433`, Redis на `6380` и локальное S3-совместимое хранилище на `9000`. Миграции применяются при старте контейнера `web`.
 
 `make run` поднимает тот же стек на переднем плане и показывает логи. Остановить стек: `make down`.
 
 Поиск открывается на [http://127.0.0.1:8001/](http://127.0.0.1:8001/).
-Демо-вакансии для выдачи: `docker compose exec web python manage.py seed_vacancies`.
+Демо-вакансии для выдачи: `docker compose --project-directory . --env-file infra/.env -f infra/docker-compose.yml exec web python manage.py seed_vacancies`.
 Вход: [http://127.0.0.1:8001/login/](http://127.0.0.1:8001/login/).
 Код из письма в режиме разработки печатается в лог контейнера `web`.
 Для Google OAuth задайте `GOOGLE_CLIENT_ID` и `GOOGLE_CLIENT_SECRET`, redirect URI: `http://127.0.0.1:8001/login/google/callback/`.

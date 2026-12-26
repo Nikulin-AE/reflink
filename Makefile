@@ -1,4 +1,7 @@
-COMPOSE := docker compose
+COMPOSE := docker compose --project-directory . -f infra/docker-compose.yml
+ifneq (,$(wildcard infra/.env))
+COMPOSE += --env-file infra/.env
+endif
 ifeq ($(OS),Windows_NT)
 # cmd.exe не понимает префикс VAR=value. GNU make кладёт PYTHONPATH в окружение рецепта.
 PYTEST := uv run pytest
